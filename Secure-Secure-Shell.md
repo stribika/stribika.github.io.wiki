@@ -1,4 +1,4 @@
-This is the wiki page for my Secure Secure Shell post.
+This is the wiki page for my [Secure Secure Shell](https://stribika.github.io/2015/01/04/secure-secure-shell.html) post.
 
 If you know how to configure old OpenSSH versions, different SSH implementations running on various OSes (Linux distros, BSDs other Unix variants, Windows, etc), then please describe them here.
 The same goes for host specific configuration of popular SSH services.
