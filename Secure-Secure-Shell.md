@@ -6,8 +6,9 @@ I cannot include every single special case in the main document but I think it i
 My private environment consists exclusively of up to date OpenSSH versions running on Linux, with a few Dropbear servers for embedded stuff.
 I don't have the resources to test anything else.
 
-Chrome ssh extension
---------------------
+# SSH implementations
+
+## Chrome ssh extension
 
 The [Chrome SSH extension](https://chrome.google.com/webstore/detail/secure-shell/pnhechapfaindjhompbnflcldabbghjo) on ChromeBook works with sshd as configured according to the article.
 
@@ -27,4 +28,14 @@ For the client, I use a ChromeBook with the [Chrome SSH extension](https://chrom
 
 You can test yourself using the repo at https://github.com/jumanjihouse/wormhole.
 
+# Services using SSH
 
+## Heroku
+
+Heroku needs HMAC-SHA1 and 1024 bit DH. Use at your own risk.
+
+```
+Host heroku.com
+  KexAlgorithms curve25519-sha256@libssh.org,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha1,ecdh-sha2-nistp521,ecdh-sha2-nistp384,ecdh-sha2-nistp256,diffie-hellman-group1-sha1
+  MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-ripemd160-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,hmac-ripemd160,umac-128@openssh.com,hmac-sha1
+```
