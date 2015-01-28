@@ -10,15 +10,14 @@ I don't have the resources to test anything else.
 
 ## AbsoluteTelnet extension
 
-[AbsoluteTelnet](https://www.celestialsoftware.net/absolutetelnet-telnet-ssh-and-sftp-client.html) requires a DH-SHA1 Key Exchange, an AES128-CBC cipher, and HMAC-SHA1 MAC's.  Sad face.  I needed to add the following to my sshd_config:
+[AbsoluteTelnet](https://www.celestialsoftware.net/absolutetelnet-telnet-ssh-and-sftp-client.html) requires a DH-SHA1 Key Exchange, and HMAC-SHA1 MAC's.  Sad face.
 
-    # Only allow secure key exchanges.  AbsoluteTelnet requires dhg14-sha1; remove when possible
+I needed to add the following to my sshd_config:
+
+    # Only allow secure key exchanges.  AbsoluteTelnet requires dhg14-sha1
     KexAlgorithms curve25519-sha256@libssh.org,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha1
     
-    # Only allow secure ciphers.  AbsoluteTelnet requires aes128-cbc; remove when possible
-    Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr,aes128-cbc
-    
-    # Only allow Encrypt-then-MAC Message Authentication Codes.  AbsoluteTelnet requires HMAC-SHA1; remove when possible
+    # Only allow decent MAC methods.  AbsoluteTelnet requires HMAC-SHA1
     MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-ripemd160-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,hmac-ripemd160,umac-128@openssh.com,hmac-sha1
 
 -- [Rhyven](https://github.com/rhyven)
