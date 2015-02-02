@@ -10,15 +10,26 @@ I don't have the resources to test anything else.
 
 ## AbsoluteTelnet extension
 
-[AbsoluteTelnet](https://www.celestialsoftware.net/absolutetelnet-telnet-ssh-and-sftp-client.html) requires a DH-SHA1 Key Exchange, and HMAC-SHA1 MAC's.  Sad face.
+As of version 9.84 RC10, [AbsoluteTelnet](https://www.celestialsoftware.net/absolutetelnet-telnet-ssh-and-sftp-client.html) supports the diffie-hellman-group-exchange-sha256 KEX, aes256-ctr cipher, and hmac-sha2-512 MAC.
 
-I needed to add the following to my sshd_config:
+Support for curve25519 KEX and chacha20 are on the wishlist.
 
-    # Only allow secure key exchanges.  AbsoluteTelnet requires dhg14-sha1
-    KexAlgorithms curve25519-sha256@libssh.org,diffie-hellman-group-exchange-sha256,diffie-hellman-group14-sha1
+sshd_config snippet:
+
+    # Allow only the most secure methods supported by AbsoluteTelnet (as of version 9.84 release candidate 10)
+    KexAlgorithms diffie-hellman-group-exchange-sha256
+    Ciphers aes256-ctr
+    MACs hmac-sha2-512
     
-    # Only allow decent MAC methods.  AbsoluteTelnet requires HMAC-SHA1
-    MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-ripemd160-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,hmac-ripemd160,umac-128@openssh.com,hmac-sha1
+    # Only allow 4096-byte RSA key
+    HostKey /etc/ssh/ssh_host_rsa_4096_key
+
+Prior versions require a diffie-hillman-group14-sha1 KEX, aes256-ctr cipher, and hmac-sha1 MAC's.
+
+    KexAlgorithms diffie-hellman-group14-sha1
+    Ciphers aes256-ctr
+    MACs hmac-sha1
+
 
 -- [Rhyven](https://github.com/rhyven)
 
