@@ -53,6 +53,39 @@ For the client, I use a ChromeBook with the [Chrome SSH extension](https://chrom
 
 You can test yourself using the repo at https://github.com/jumanjihouse/wormhole.
 
+## Red Hat Enterprise Linux and CentOS
+
+RHEL 5 and newer generate 2048-bit RSA host keys by default.
+
+### RHEL 5
+
+RHEL/CentOS 5 uses a very old version of OpenSSH, 4.3p2, which supports very few strong ciphers, does not support SHA-2, and does not support specifying KexAlgorithms (it is hardcoded to `diffie-hellman-group-exchange-sha1,diffie-hellman-group14-sha1,diffie-hellman-group1-sha1`). The best you can do is:
+
+```
+Ciphers aes256-ctr,aes192-ctr,aes128-ctr
+MACs hmac-ripemd160
+```
+
+### RHEL 6
+
+RHEL 6 uses OpenSSH 5.3p1.
+
+```
+Ciphers aes256-ctr,aes192-ctr,aes128-ctr
+KexAlgorithms diffie-hellman-group-exchange-sha256
+MACs hmac-sha2-512,hmac-sha2-256,hmac-ripemd160
+```
+
+### RHEL 7
+
+RHEL 7 uses OpenSSH 6.4p1, just a bit too old to have curve25519.
+
+```
+Ciphers aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
+KexAlgorithms diffie-hellman-group-exchange-sha256
+MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-ripemd160-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,hmac-ripemd160,umac-128@openssh.com
+```
+
 # Services using SSH
 
 ## Heroku
