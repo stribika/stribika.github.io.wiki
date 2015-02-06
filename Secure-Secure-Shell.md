@@ -86,6 +86,38 @@ KexAlgorithms diffie-hellman-group-exchange-sha256
 MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-ripemd160-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,hmac-ripemd160,umac-128@openssh.com
 ```
 
+### Debian 7 / wheezy
+
+Debian 7 / wheezy uses OpenSSH 6.0p1
+
+```
+Ciphers aes256-ctr,aes192-ctr,aes128-ctr
+KexAlgorithms diffie-hellman-group-exchange-sha256
+MACs hmac-sha2-512,hmac-sha2-256,hmac-ripemd160
+```
+
+Debian 7 / wheezy-backports uses OpenSSH 6.6.1p1, see note about curve25519.
+
+```
+Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
+KexAlgorithms curve25519-sha256@libssh.org,diffie-hellman-group-exchange-sha256
+MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-ripemd160-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,hmac-ripemd160,umac-128@openssh.com
+```
+(note: OpenSSH 6.5 and 6.6 have a bug that causes ~0.2% of connections using the curve25519-ha256@libssh.org KEX exchange method to fail when connecting with something that implements the pecification correctly. OpenSSH 6.7 disables this KEX method when speaking to one of the affected ersions.)
+
+
+### Debian 8 / jessie
+
+Debian 8 / jessie uses OpenSSH 6.7p1
+
+```
+Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
+KexAlgorithms curve25519-sha256@libssh.org,diffie-hellman-group-exchange-sha256
+MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-ripemd160-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,hmac-ripemd160,umac-128@openssh.com
+```
+-- [bofh]
+
+
 # Services using SSH
 
 ## Heroku
