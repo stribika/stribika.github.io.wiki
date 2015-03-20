@@ -53,6 +53,15 @@ For the client, I use a ChromeBook with the [Chrome SSH extension](https://chrom
 
 You can test yourself using the repo at https://github.com/jumanjihouse/wormhole.
 
+## ConnectBot
+
+ConnectBot 1.7.1 needs
+
+```
+KexAlgorithms diffie-hellman-group-exchange-sha1,diffie-hellman-group14-sha1
+MACs hmac-sha1-96,hmac-sha1
+```
+
 ## Red Hat Enterprise Linux and CentOS
 
 RHEL 5 and newer generate 2048-bit RSA host keys by default.
