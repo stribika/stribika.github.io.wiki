@@ -87,9 +87,19 @@ MACs hmac-sha2-512,hmac-sha2-256,hmac-ripemd160
 
 ### RHEL 7
 
-RHEL 7 uses OpenSSH 6.4p1, just a bit too old to have curve25519.
+RHEL 7.1 uses OpenSSH 6.6.1p1, including curve25519 and chacha20-poly1305, and can be configured exactly as given in the original post.
 
 ```
+HostKey /etc/ssh/ssh_host_ed25519_key
+HostKey /etc/ssh/ssh_host_rsa_key
+Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
+KexAlgorithms curve25519-sha256@libssh.org,diffie-hellman-group-exchange-sha256
+MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-ripemd160-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,hmac-ripemd160,umac-128@openssh.com
+```
+RHEL 7.0 uses OpenSSH 6.4p1, just a bit too old to have curve25519 or chacha20-poly1305.
+
+```
+HostKey /etc/ssh/ssh_host_rsa_key
 Ciphers aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
 KexAlgorithms diffie-hellman-group-exchange-sha256
 MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-ripemd160-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,hmac-ripemd160,umac-128@openssh.com
