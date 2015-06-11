@@ -138,6 +138,17 @@ MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-ripemd160-
 ```
 -- [bofhbug](https://github.com/bofhbug)
 
+## Apache Mina SSHD v0.8 (used by KDEConnect)
+
+ssh_config snippet:
+```
+Match user kdeconnect
+        KexAlgorithms diffie-hellman-group14-sha1
+        HostKeyAlgorithms ssh-dss
+        MACs hmac-sha1
+```
+
+
 
 # Services using SSH
 
