@@ -148,7 +148,9 @@ Match user kdeconnect
         MACs hmac-sha1
 ```
 
+## PuTTY
 
+The nightly build supports all recommended settings.
 
 # Services using SSH
 
