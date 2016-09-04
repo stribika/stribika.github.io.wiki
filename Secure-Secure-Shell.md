@@ -55,12 +55,14 @@ You can test yourself using the repo at https://github.com/jumanjihouse/wormhole
 
 ## ConnectBot
 
-ConnectBot 1.7.1 needs
+ConnectBot 1.8.6-dirty (from F-Droid) needs
 
 ```
-KexAlgorithms diffie-hellman-group-exchange-sha1,diffie-hellman-group14-sha1
-MACs hmac-sha1-96,hmac-sha1
+MACs hmac-sha1-96
+Ciphers aes256-ctr
 ```
+
+Earlier builds required even weaker settings.  There's a [bug open](https://github.com/connectbot/connectbot/issues/54) to help get ConnectBot up to snuff for this guide, so please contribute if you can. (The KEX part has been fixed already as a result of that bug.)
 
 ## Red Hat Enterprise Linux and CentOS
 
