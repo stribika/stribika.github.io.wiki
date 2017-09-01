@@ -168,4 +168,15 @@ Host heroku.com
 
 ## Github
 
-Github only suports ecdh-sha2-nistp256, diffie-hellman-group14-sha1 and diffie-hellman-group1-sha1.  If you have an older version of SSH that does not support ecdh, you'll have to use group14.
+~~Github only suports ecdh-sha2-nistp256, diffie-hellman-group14-sha1 and diffie-hellman-group1-sha1.  If you have an older version of SSH that does not support ecdh, you'll have to use group14.~~
+
+### Github now support 
+
+#### Key exchange algorithm
+    curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group14-sha1,diffie-hellman-group1-sha1 
+
+#### Ciphers
+    chacha20-poly1305@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr,aes256-cbc,aes192-cbc,aes128-cbc,blowfish-cbc
+
+#### MACs
+    hmac-sha2-256,hmac-sha2-512,hmac-sha1
