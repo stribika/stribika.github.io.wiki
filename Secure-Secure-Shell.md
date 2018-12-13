@@ -35,7 +35,7 @@ Prior versions require a diffie-hillman-group14-sha1 KEX, aes256-ctr cipher, and
 
 ## Chrome ssh extension
 
-The [Chrome SSH extension](https://chrome.google.com/webstore/detail/secure-shell/pnhechapfaindjhompbnflcldabbghjo) on ChromeBook works with sshd as configured according to the article.
+Google's [Chrome SSH extension](https://chrome.google.com/webstore/detail/secure-shell/pnhechapfaindjhompbnflcldabbghjo) on ChromeBook works with sshd as configured according to the article.
 
 Specifically, `sshd_config` contains:
 
@@ -43,15 +43,16 @@ Specifically, `sshd_config` contains:
 Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr
 MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-ripemd160-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512,hmac-sha2-256,hmac-ripemd160,umac-128@openssh.com
 KexAlgorithms curve25519-sha256@libssh.org,diffie-hellman-group-exchange-sha256
+hostkeyalgorithms ssh-ed25519-cert-v01@openssh.com,ssh-rsa-cert-v01@openssh.com,ssh-ed25519,rsa-sha2-512,rsa-sha2-256
 HostKey /media/state/etc/ssh/ssh_host_rsa_key
 HostKey /media/state/etc/ssh/ssh_host_ed25519_key
 ```
 
-For the server, I use a [hardened ssh jump host docker container](https://github.com/jumanjihouse/wormhole) configured with an [sshd_config](https://github.com/jumanjihouse/wormhole/blob/master/wormhole/sshd_config) and the settings shown above.
+For the server, I use a [hardened ssh jump host docker container](https://github.com/jumanjihouse/devenv) configured with an [sshd_config](https://github.com/jumanjihouse/devenv/blob/master/app/etc/ssh/sshd_config) and the settings shown above. Additionally, eliminate small moduli as shown in [the build script](https://github.com/jumanjihouse/devenv/blob/98b84adcea73f400949132fc6c5c035e02d38e4f/app/usr/sbin/build#L73-L85).
 
-For the client, I use a ChromeBook with the [Chrome SSH extension](https://chrome.google.com/webstore/detail/secure-shell/pnhechapfaindjhompbnflcldabbghjo).
+For the client, I use a ChromeBook with Google's [Chrome SSH extension](https://chrome.google.com/webstore/detail/secure-shell/pnhechapfaindjhompbnflcldabbghjo).
 
-You can test yourself using the repo at https://github.com/jumanjihouse/wormhole.
+You can test yourself using the repo at https://github.com/jumanjihouse/devenv.
 
 ## ConnectBot
 
